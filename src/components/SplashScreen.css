@@ -1,0 +1,21 @@
+.splash-screen{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #111;
+  color: white;
+  font-family: sans-serif;
+}
+.splash-screen fade-out{
+  opacity: 0;
+}
+.splash-screen h1{
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.splash-screen p {
+  font-size: 1.2rem;
+  color: #aaa;
+}
