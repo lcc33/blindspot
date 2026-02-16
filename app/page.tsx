@@ -25,6 +25,146 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 
+// Glitch Text Component
+const GlitchText = ({ text }: { text: string }) => {
+  const [isGlitching, setIsGlitching] = useState(false);
+
+  return (
+    <span
+      className="inline-block relative cursor-pointer glitch-container"
+      onMouseEnter={() => setIsGlitching(true)}
+      onMouseLeave={() => setIsGlitching(false)}
+    >
+      <span
+        className={`glitch-text ${isGlitching ? "glitching" : ""}`}
+        data-text={text}
+      >
+        {text}
+      </span>
+      <style jsx>{`
+        .glitch-container {
+          position: relative;
+        }
+
+        .glitch-text {
+          position: relative;
+          display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+          content: attr(data-text);
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          opacity: 0;
+        }
+
+        .glitch-text.glitching {
+          animation: glitch-main 0.3s infinite;
+        }
+
+        .glitch-text.glitching::before {
+          animation: glitch-1 0.3s infinite;
+          color: #a3e635;
+          opacity: 0.8;
+          z-index: -1;
+        }
+
+        .glitch-text.glitching::after {
+          animation: glitch-2 0.3s infinite;
+          color: #22c55e;
+          opacity: 0.8;
+          z-index: -2;
+        }
+
+        @keyframes glitch-main {
+          0% {
+            transform: translate(0);
+            opacity: 1;
+          }
+          20% {
+            transform: translate(-2px, 2px);
+            opacity: 0.8;
+          }
+          40% {
+            transform: translate(-2px, -2px);
+            opacity: 0.6;
+          }
+          60% {
+            transform: translate(2px, 2px);
+            opacity: 0.4;
+          }
+          80% {
+            transform: translate(2px, -2px);
+            opacity: 0.2;
+          }
+          100% {
+            transform: translate(0);
+            opacity: 0;
+          }
+        }
+
+        @keyframes glitch-1 {
+          0% {
+            clip-path: inset(40% 0 61% 0);
+            transform: translate(0);
+          }
+          20% {
+            clip-path: inset(92% 0 1% 0);
+            transform: translate(-5px, 5px);
+          }
+          40% {
+            clip-path: inset(43% 0 1% 0);
+            transform: translate(-5px, -5px);
+          }
+          60% {
+            clip-path: inset(25% 0 58% 0);
+            transform: translate(5px, 5px);
+          }
+          80% {
+            clip-path: inset(54% 0 7% 0);
+            transform: translate(5px, -5px);
+          }
+          100% {
+            clip-path: inset(58% 0 43% 0);
+            transform: translate(0);
+          }
+        }
+
+        @keyframes glitch-2 {
+          0% {
+            clip-path: inset(25% 0 58% 0);
+            transform: translate(0);
+          }
+          20% {
+            clip-path: inset(54% 0 7% 0);
+            transform: translate(5px, -5px);
+          }
+          40% {
+            clip-path: inset(58% 0 43% 0);
+            transform: translate(5px, 5px);
+          }
+          60% {
+            clip-path: inset(40% 0 61% 0);
+            transform: translate(-5px, -5px);
+          }
+          80% {
+            clip-path: inset(92% 0 1% 0);
+            transform: translate(-5px, 5px);
+          }
+          100% {
+            clip-path: inset(43% 0 1% 0);
+            transform: translate(0);
+          }
+        }
+      `}</style>
+    </span>
+  );
+};
+
 export default function LandingPage() {
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
@@ -83,7 +223,7 @@ export default function LandingPage() {
             </motion.div>
 
             <h1 className="text-5xl md:text-8xl font-black tracking-tighter mb-8 bg-gradient-to-b from-black to-gray-500 dark:from-white dark:to-gray-500 bg-clip-text text-transparent leading-[0.9]">
-              Share your screen, <br />
+              <GlitchText text="Share" /> your screen, <br />
               <span className="text-gray-400/50">not your secrets.</span>
             </h1>
 
